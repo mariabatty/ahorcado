@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahorcado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pangolin&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <header>
+    <h1>AHORCADO</h1>
+    <span class="header-label">Adivina la palabra</span>
+  </header>
+
+  <main class="game-container">
+
+    <div class="figure-panel">
+      <div class="figure-wrap">
+        <img id="figure-img" src="estado0.png" alt="Personaje del ahorcado"
+             onerror="this.style.display='none'; document.getElementById('figure-svg').style.display='block';" />
+      </div>
+
+      <!-- Contador de errores -->
+      <div class="error-counter">
+        <span id="error-num">0</span><span class="error-sep">/</span><span>6</span>
+        <span class="error-label">errores</span>
+      </div>
+    </div>
+
+    <!-- Panel derecho: juego -->
+    <div class="game-panel">
+
+      <!-- Letras incorrectas -->
+      <div class="wrong-section">
+        <span class="section-label">Letras incorrectas</span>
+        <div class="wrong-letters" id="wrong-letters"></div>
+      </div>
+
+      <!-- Palabra -->
+      <div class="word-section">
+        <div class="word" id="word"></div>
+      </div>
+
+      <!-- Teclado -->
+      <div class="keyboard" id="keyboard"></div>
+
+    </div>
+  </main>
+
+  <!-- Popup final -->
+  <div class="popup-overlay" id="popup-overlay">
+    <div class="popup">
+      <div class="popup-icon" id="popup-icon"></div>
+      <h2 id="final-message"></h2>
+      <p id="final-word"></p>
+      <button id="play-again-btn">Jugar de nuevo</button>
+    </div>
+  </div>
+
+  <!-- Notificación -->
+  <div class="toast" id="toast">Ya ingresaste esa letra</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
